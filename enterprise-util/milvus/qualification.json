@@ -1,0 +1,54 @@
+{
+  "component": "Milvus",
+  "candidate": "2.5.27-security-lab1",
+  "date": "2026-12-23",
+  "release_line": "OpenServerless 0.9.0",
+  "index_digest": "sha256:5ca8e0d725bf854be973698d42cd18d07e49d217f74ee0684a9b56da5540cead",
+  "archive_sha256": "39ce98a9886180dbb41c5e69dd764cfb0df6734664a98b5de0ee7e5a2b68f1ac",
+  "images": [
+    {
+      "platform": "linux/amd64",
+      "before": {
+        "CRITICAL": 4,
+        "HIGH": 79
+      },
+      "after": {
+        "MEDIUM": 37,
+        "LOW": 15
+      },
+      "manifest": "sha256:fc39a1eac91d23a1ae0f3f1b17a90d552ea33f2e4f14aee27ac7cdd43443cfb2",
+      "config": "sha256:055a39b98f68849e149b98e7f3e7c9707ede2fa8e7f19a5a8cbf1c9c0c54bb69"
+    },
+    {
+      "platform": "linux/arm64",
+      "before": {
+        "CRITICAL": 4,
+        "HIGH": 79
+      },
+      "after": {
+        "MEDIUM": 37,
+        "LOW": 14
+      },
+      "manifest": "sha256:e5e065a881353d494da9bd80008875b6b821afca705b409b4c1bfd6109c3368e",
+      "config": "sha256:e42ed91c7e4b8b4e9e6c1417bd9bba43236c6c61f2b9d4e66270a46cdd4cfb65"
+    }
+  ],
+  "source_sha256": "73dfe87708ef223c85f1f9153ab63869cad292de3e10b013e19b5012983cee15",
+  "scan": {
+    "tool": "Trivy 0.76.2",
+    "before_after_same_frozen_database": true,
+    "first_database_expiry": "2026-12-24T00:59:44Z",
+    "exclusions": false,
+    "risk_acceptance": false
+  },
+  "technical_results": {
+    "amd64_native_component": "passed",
+    "arm64_native_component": "passed",
+    "amd64_full_apache_engine": "passed",
+    "arm64_existing_ops_slim_profile": "passed",
+    "arm64_full_apache_profile": "not exercised",
+    "full_client_version_matrix": "not exercised",
+    "operator_acceptance": "pending",
+    "registry_publication": "pending"
+  }
+}

@@ -92,3 +92,10 @@ task all
 
 The operator instance will be configured applying the `test/k3s/whisk.yaml` template.
 All the components are activated except TLS and MONITORING.
+
+## Milvus security backport
+
+The [Milvus 2.5.27 security contribution](enterprise-util/milvus/README.md)
+contains the reviewed source patches, offline source preparation and native
+AMD64/ARM64 qualification summary for the 0.9.0 line. It remains a draft
+contribution until image build/publication and distribution binding are reviewed.
