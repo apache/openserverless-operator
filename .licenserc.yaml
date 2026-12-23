@@ -29,6 +29,8 @@ header:
     - '**/__pypackages__/**'
     - '**/*.json'
     - '**/*.txt'
+    # Generated package/version data; executable build helpers retain headers.
+    - 'enterprise-util/milvus/runtime-*.tsv'
     - 'poetry.lock' 
 
 

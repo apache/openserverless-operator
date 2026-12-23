@@ -65,7 +65,9 @@ jobs:
       - name: Install
         run: task setup
       - name: Regression tests
-        run: poetry run python3 -m unittest discover -s tests -p 'test_*.py' -v
+        run: |
+          poetry run python3 -m unittest discover -s tests -p 'test_*.py' -v
+          python3 -B -m unittest discover -s enterprise-util/milvus -p test_recipe.py -v
       - name: BuildAndLoad
         run: task build-and-load
       - name: AddIngress

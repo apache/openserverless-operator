@@ -55,26 +55,85 @@ The output contains the patched Milvus tree and `etcd-overlay/embed/serve.go`.
 Mount that one file read-only over the corresponding module file in an isolated
 build environment. Keep the checksum-verified module cache otherwise unchanged.
 
-## Build and package boundaries
+## Build a local multiarchitecture image
 
-The LAB compiled `./cmd/main.go` with Go 1.26.12, CGO enabled and the native
-Milvus 2.5.27 library set for the selected architecture. Build tags were
-`dynamic,sonic,with_jemalloc,bytedance_tango`; linker flags included
-`-checklinkname=0 -r /milvus/lib`, `MilvusVersion=2.5.27` and
-`BuildTags=2.5.27-security-lab1` in `github.com/milvus-io/milvus/cmd/milvus`.
-The entire root dependency graph, the child `pkg` module and the etcd overlay
-must participate in the build. Retain the source archive, resolved module
-inventory, compiler identity, native library inputs and executable build info.
+Requires Python 3.12+, Git and an existing Docker Buildx builder with Linux
+AMD64/ARM64 execution support (native workers or BuildKit's QEMU support).
+The build compiles both Go executables and uses the upstream native libraries
+for each target architecture. The package-manager runs for ARM64 can be emulated;
+that is build execution, not native runtime qualification.
 
-The LAB also updated Ubuntu 22.04 packages using signed repositories and rebuilt
-a flattened filesystem image, replacing the executable without retaining the
-old binary in lower image layers. The source patch alone does **not** implement
-those OS fixes. This directory prepares source inputs only: it is not yet a
-portable image build pipeline, and a fresh rebuild is a new image that requires
-its own scans and qualification. Do not equate rebuilt bytes to the tested
-artifacts merely because the source version matches.
+Use a new directory on the build data disk. At least 25 GiB free is required;
+40 GiB is recommended. Use a copy-on-write BuildKit snapshotter and allow enough
+RAM for the bounded 14 GiB temporary linker filesystem per concurrent compile
+(32 GiB or more is recommended for the builder). Check the builder's cache disk
+separately when it is on another filesystem or remote host.
 
-## Retained qualification
+```sh
+python3 enterprise-util/milvus/build.py --output /data/builds/milvus-r2
+```
+
+Or, from this directory, `task build OUTPUT=/data/builds/milvus-r2`. The command
+uses an existing builder; it does not create infrastructure, push an image or
+change a deployment. `--builder NAME` selects an existing Buildx builder.
+An optional public CA bundle can be supplied with `--ca-file /path/to/ca-bundle`.
+It is mounted for build-time HTTPS and is not copied into the runtime filesystem.
+Normal TLS and Ubuntu archive signature checks remain enabled.
+
+A LAB with the standalone BuildKit client can use the same entry point:
+
+```sh
+python3 enterprise-util/milvus/build.py \
+  --backend buildctl --address unix:///path/to/existing/buildkit.sock \
+  --output /data/builds/milvus-r2
+```
+
+The command retains `build.log`, `build-process.json`, recipe checksums, build
+metadata, the OCI archive and `image-inventory.json`. It stops below 10 GiB free
+on the output filesystem, retaining the original log/output for diagnosis.
+On failure inspect the log and resolve the reported prerequisite before using
+a fresh output directory; no retry or cache pruning is performed automatically.
+Temporary compilation files are memory-backed. Build caches and artifacts stay
+on the selected build storage; recovery custody is not part of cache cleanup.
+
+`build-inputs.json` pins the upstream image index, Go 1.26.12 image, source/header
+archives, Ubuntu signed snapshot and the full runtime package inventories in
+`runtime-amd64.tsv` and `runtime-arm64.tsv`. Package versions are checked after
+installation; unavailable versions or a mismatched package set fail the build.
+The embedded etcd source change is mounted explicitly read-only over the verified
+module source during compilation. Go modules are downloaded/verified before the
+offline compile; the shared module cache is not patched.
+
+The runtime filesystem is flattened after OS updates and executable replacement,
+so superseded executable copies are not shipped in lower layers. Upstream
+entrypoint, environment and working-directory contracts are checked. BuildKit
+provenance is retained for both runtime manifests, and every OCI blob is verified
+before the result is marked **built, not qualified**. Metadata corruption, wrong
+architecture, missing provenance, unreferenced blobs and unflattened runtime
+layers are covered by `task test` and the PR's regression step.
+
+The build collects license/notice files for the exact compiled Go modules and
+source inputs under `/usr/share/doc/openserverless-milvus/licenses`. Two pinned
+module-specific declarations are explicit in `build-inputs.json`: overflow's MIT
+text is in its module README; milvus-proto declares Apache 2.0 in the upstream
+README at the module's exact commit, retained alongside the Apache license text.
+This inventory supports Apache's license/notice review; it does not replace it.
+
+## Exact-artifact qualification
+
+The new build is `2.5.27-openserverless-security-r2`. Its digests differ from the
+historical `2.5.27-security-lab1` images below. A fresh rebuild has its own identity:
+run scans and native trials against the new child/configuration digests and keep
+the inventory with those results. An unchanged version string is not sufficient
+to transfer exact-image qualification.
+
+The source still uses Milvus 2.5.27 and Go 1.26.12 with CGO and the upstream native
+libraries. Build tags are `dynamic,sonic,with_jemalloc,bytedance_tango`; the embedded
+etcd overlay and root/child module graph are part of the compilation. OS updates
+come from the signed snapshot and reviewed package locks, not the source patch
+alone. No CVE exclusion or risk acceptance is configured by the recipe.
+
+## Historical qualification (LAB r1)
 
 See [qualification.md](qualification.md) and [qualification.json](qualification.json).
 Native component checks passed on AMD64 and ARM64. Full Apache Engine integration
@@ -87,9 +146,10 @@ are included in this contribution.
 ## Before enabling the image by default
 
 1. Review the dependency changes, embedded etcd API migration, licenses and notices.
-2. Select the Apache image build/registry ownership and complete a reproducible
-   image recipe, including OS inputs. Rebuilds require fresh exact-image evidence.
-3. Publish and verify the multiarchitecture image index and both child digests.
+2. Review and approve this build recipe and its exact-artifact qualification,
+   select Apache registry ownership, and merge the source contribution.
+3. After Apache review/merge and the maintainer's publication approval, publish
+   and verify the multiarchitecture image index and both child digests.
 4. In a coordinated change, update `deploy/milvus/milvus.yaml` and
    `deploy/milvus-slim/milvus.yaml` here and `opsroot.json` in
    `apache/openserverless-task`, branch `0.9.0`, to the published immutable index.
