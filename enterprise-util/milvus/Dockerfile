@@ -83,4 +83,3 @@ ENTRYPOINT ["/tini", "--"]
 LABEL org.opencontainers.image.version="2.5.27-openserverless-security-r2" \
       org.opencontainers.image.source="https://github.com/apache/openserverless-operator" \
       org.opencontainers.image.base.digest="sha256:ea3b924dfb2129fa2daca569eab657b4fcebc4baaed5706cf30d51e19d99b0c9"
-
