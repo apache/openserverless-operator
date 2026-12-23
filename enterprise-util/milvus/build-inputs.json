@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "base_image": "docker.io/milvusdb/milvus@sha256:ea3b924dfb2129fa2daca569eab657b4fcebc4baaed5706cf30d51e19d99b0c9",
+  "compiler_base": "docker.io/library/ubuntu@sha256:9040fa528ca1bf83869d9572c53fa2047335e980ac5606774b369d3363d97591",
+  "go_image": "docker.io/library/golang@sha256:d82c8c8dab5c865232fec0667bc1d1e7796800739ec1cac0c9ba88dd744adeb0",
+  "go_version": "go1.26.12",
+  "ubuntu_snapshot": "20261223T000000Z",
+  "candidate": "2.5.27-openserverless-security-r2",
+  "downloads": [
+    {
+      "name": "milvus.tar.gz",
+      "url": "https://codeload.github.com/milvus-io/milvus/tar.gz/refs/tags/v2.5.27",
+      "sha256": "73dfe87708ef223c85f1f9153ab63869cad292de3e10b013e19b5012983cee15",
+      "directory": "/src"
+    },
+    {
+      "name": "kafka.tar.gz",
+      "url": "https://codeload.github.com/confluentinc/librdkafka/tar.gz/cb8c19c43011b66c4b08b25e5150455a247e1ff3",
+      "sha256": "677bf1c148b54a406267aec726e0f71d6e06f9a41052017172ca1693ee8cd111",
+      "directory": "/kafka-headers"
+    },
+    {
+      "name": "rocks.tar.gz",
+      "url": "https://codeload.github.com/facebook/rocksdb/tar.gz/da11a59034584ea2d0911268b8136e5249d6b692",
+      "sha256": "60cb39e36c463d5c725f3ef254b0ebbaca29ec1a6a3036623bc8aa63746a42a9",
+      "directory": "/rocks-headers"
+    }
+  ],
+  "runtime_locks": {
+    "amd64": {
+      "file": "runtime-amd64.tsv",
+      "sha256": "e9b053b3fade10e3da4503023b47b12f372480039c22e4de58f2eeb4f85ce718",
+      "packages": 122
+    },
+    "arm64": {
+      "file": "runtime-arm64.tsv",
+      "sha256": "780603df4b94bdd9ec2efe3a38559a546a415f721f46977c7a70f91caaf01537",
+      "packages": 121
+    }
+  },
+  "license_inputs": [
+    {
+      "name": "milvus-proto-README.md",
+      "url": "https://raw.githubusercontent.com/milvus-io/milvus-proto/f95cf93c47bc470129f0ecf155f7c0b6df151c9a/README.md",
+      "sha256": "c9f8cbc0cbcf32869adc1934e908f5cab768311aa9c1b103632f3909632c252b"
+    }
+  ],
+  "license_overrides": {
+    "github.com/JohnCGriffin/overflow": {
+      "version": "v0.0.0-20211019200055-46fa312c352c",
+      "module_file": "README.md",
+      "sha256": "48d559e8e6cd1227c0649a5a4cbef02676d0143b02b227e540e439ba42c13de6"
+    },
+    "github.com/milvus-io/milvus-proto/go-api/v2": {
+      "version": "v2.5.27",
+      "input": "milvus-proto-README.md",
+      "sha256": "c9f8cbc0cbcf32869adc1934e908f5cab768311aa9c1b103632f3909632c252b",
+      "license_text": "milvus-apache-2.0"
+    }
+  }
+}

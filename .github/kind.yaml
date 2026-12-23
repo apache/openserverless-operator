@@ -34,7 +34,8 @@ nodes:
     hostPort: 80
     protocol: TCP
   - containerPort: 443
-    hostPort: 443
+    # The hosted runner can already use 443; keep HTTPS on a dedicated test port.
+    hostPort: 8443
     protocol: TCP  
   - containerPort: 30232
     hostPort: 3232

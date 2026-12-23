@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "component": "Milvus",
+  "candidate": "2.5.27-openserverless-security-r2",
+  "release_line": "OpenServerless 0.9.0",
+  "date": "2026-12-23",
+  "state": "component checks passed; release review pending",
+  "index_digest": "sha256:57b9ac4bc45a695665e20b07a21b5d6faf4f1cd2e95c99a099794a770dce29b2",
+  "archive_sha256": "8011a18c7cf59a1ee3682beb613165297d3bcf0377f59297158870cedfc6c090",
+  "build_recipe_commit": "d198da195e60b2c86264225827b8fecc1c09ac68",
+  "source_followup": "b3bf9cc removes only the Dockerfile trailing blank line; runtime build instructions unchanged",
+  "recipe_hashes": {
+    "Dockerfile": "c576471b1d07a1d1f1e69a916768baedc4c027c1059ffe81a355531a21959d48",
+    ".dockerignore": "78556eb6c8142e2ec16f8447e8a932739cdf8aa7ee9a87e8dba1525d232a4151",
+    "build-inputs.json": "ba2f4642cae387aaf0bc584715431616d8072cb9f2b310e3e5051f5cd65da17d",
+    "inputs.json": "b209c563c13a20cdfe9f59c9dd17aa8b20bbe04ea47fbcb7d3160ea1698b893b",
+    "build-inputs.py": "f41425c12b878c98bd88158eb9ccb647ab4321e5bb7dc37c45837fd21806effb",
+    "build-source.sh": "ed00e23fc3d2dedbfc8a954a12099fb665a414d9d730fb27b4046c43132b3fa4",
+    "collect-licenses.py": "f6f0b6e461e7843e69421249ad489bca7ffafe3b598d36e41820a54edc49d4a9",
+    "source.patch": "8f5df7bc0b941c2a06d2a9b78912d52530737a231679e9ba8a411036f79d0322",
+    "embedded-etcd.patch": "51dd82376f41150416ab5798a705e2f352e3d61abc59f1a9288ce20c7a4d6657",
+    "test-compatibility.patch": "fd198babb98e364a65f6cfa7b131f8961ded4baee1274cc2b0cb8eb2f3074052",
+    "runtime-amd64.tsv": "e9b053b3fade10e3da4503023b47b12f372480039c22e4de58f2eeb4f85ce718",
+    "runtime-arm64.tsv": "780603df4b94bdd9ec2efe3a38559a546a415f721f46977c7a70f91caaf01537"
+  },
+  "provenance_manifests": 2,
+  "images": [
+    {
+      "manifest": "sha256:0cfd4e23010f878c7cbdc96fa565009d0f7b49dc497d79e588256e5149e59c9b",
+      "config": "sha256:d5623cd8e0297ed5731e4f1f5bf3a97d7715fcf4bdb6ae982cad7389fe5daf75",
+      "layer": "sha256:c0105f5ba370b15cbf0f6860abeb67fa2524b7bd8038c1ef3d6f090d810bb03f",
+      "platform": "linux/amd64",
+      "executable_sha256": "c10b976b956c0034bf26a17cc9496f1b0297c33f18389aa542c4c809af0d92ec",
+      "historical_original_same_frozen_generation": {
+        "CRITICAL": 4,
+        "HIGH": 79
+      },
+      "current_counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 37,
+        "LOW": 15
+      },
+      "native": "passed",
+      "license_notice_sets": 245
+    },
+    {
+      "manifest": "sha256:b642c8565e0d4c047e6710974f38aeacc1874f8c5d62fcea4a443f75ceb03e76",
+      "config": "sha256:176d270571e9e2a8fe26ffa1e80c4f4acafcfc1bf3d24429e4ec9fd29732cc5a",
+      "layer": "sha256:6fba55b3a0665b6db9c7855c92f279533b7107fbb108e0ab14783fc8764eb1e6",
+      "platform": "linux/arm64",
+      "executable_sha256": "1f3a94f2f1dc73dcab91a38d18b214fe848f4776940097defb7f43326a6b5d9a",
+      "historical_original_same_frozen_generation": {
+        "CRITICAL": 4,
+        "HIGH": 79
+      },
+      "current_counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 37,
+        "LOW": 14
+      },
+      "native": "passed",
+      "license_notice_sets": 242
+    }
+  ],
+  "scan": {
+    "scanner_inputs": {
+      "db/metadata.json": "7eabd35b08a5266733275bb26f6ca964d598f904056217cab4ea8d88ad52c98f",
+      "db/trivy.db": "0a165e405616ddc7074c3c226955f0d956c02fe1034d0b7c92de1543ea2430bb",
+      "java-db/metadata.json": "96d8ee1dd838115ca1ac0f9443c069af6d5a44ce96df88ebfbff1fb5d8ba583d",
+      "java-db/trivy-java.db": "24c49b65e3419417b1cf1ec7b1b150edb475cddf4f92718b282de74aa78b8a36",
+      "trivy": "6a972c69606c7b3ea4c6bdcc6fc9332ea9ad38381624310c1e85cc77345909f3"
+    },
+    "architectures": {
+      "amd64": {
+        "counts": {
+          "MEDIUM": 37,
+          "LOW": 15
+        },
+        "scan_sha256": "8b987150bfc8e17336e7ee28c9d20facfe7e5068df1347eef80d0979926c04d9"
+      },
+      "arm64": {
+        "counts": {
+          "MEDIUM": 37,
+          "LOW": 14
+        },
+        "scan_sha256": "fdc32559740997b86009755a02501b64cb2f1e1ac20e94f5c496b3d4278303f2"
+      }
+    },
+    "cache_unchanged": true,
+    "tool": "Trivy 0.76.2",
+    "scan_date": "2026-12-23",
+    "exclusions": false,
+    "risk_acceptance": false,
+    "frozen_generation_48_hour_limit": "2026-12-24T00:59:44Z"
+  },
+  "technical_results": {
+    "amd64_native_component": "passed",
+    "arm64_native_component": "passed",
+    "original_to_candidate_to_original_synthetic_data": "passed on both architectures",
+    "scoped_external_etcd_3_5_17": "passed on both architectures",
+    "seaweedfs_3_97_s3_auth_and_persisted_objects": "passed on both architectures",
+    "anonymous_and_cross_database_denial": "passed on both architectures",
+    "r2_full_apache_engine": "not exercised",
+    "r2_full_apache_arm64_profile": "not exercised",
+    "full_upstream_suite_and_client_matrix": "not exercised",
+    "operator_acceptance": "pending",
+    "apache_review": "pending",
+    "registry_publication": "not performed",
+    "released_distribution_bindings": "unchanged"
+  }
+}

@@ -21,3 +21,6 @@
 *.ps1 text eol=crlf
 *.png binary
 *.jpg binary
+
+# Unified patches retain significant context indentation and blank lines.
+enterprise-util/milvus/*.patch -whitespace

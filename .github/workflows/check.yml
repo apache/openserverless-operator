@@ -65,13 +65,15 @@ jobs:
       - name: Install
         run: task setup
       - name: Regression tests
-        run: poetry run python3 -m unittest discover -s tests -p 'test_*.py' -v
+        run: |
+          poetry run python3 -m unittest discover -s tests -p 'test_*.py' -v
+          python3 -B -m unittest discover -s enterprise-util/milvus -p test_recipe.py -v
       - name: BuildAndLoad
         run: task build-and-load
       - name: AddIngress
         run: |
           task kind:ingress
-          # Kind ingress uses hostPort 80/443. Release its unused NodePorts so
+          # Kind ingress uses hostPort 80/8443. Release its unused NodePorts so
           # dynamic allocation cannot occupy fixed test ports such as 30984.
           kubectl -n ingress-nginx patch service ingress-nginx-controller --type=strategic \
             -p '{"spec":{"type":"ClusterIP","allocateLoadBalancerNodePorts":null,"ports":[{"port":80,"nodePort":null},{"port":443,"nodePort":null}]}}'

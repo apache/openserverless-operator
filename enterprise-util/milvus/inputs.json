@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "milvus_version": "2.5.27",
+  "go_toolchain": "1.26.12",
+  "source_url": "https://codeload.github.com/milvus-io/milvus/tar.gz/refs/tags/v2.5.27",
+  "source_sha256": "73dfe87708ef223c85f1f9153ab63869cad292de3e10b013e19b5012983cee15",
+  "source_root": "milvus-2.5.27",
+  "etcd_module": "go.etcd.io/etcd/server/v3@v3.6.18",
+  "etcd_serve_before_sha256": "62b06ce28d6ed4ebf93fd3314cb24ebca5a5ece0a07f1b9191bf2e4df9434587",
+  "etcd_serve_after_sha256": "a8da905fb42b980fbbdbf1be7b4b0eba824f682e36dda5b3faca4cd240b23157",
+  "patches": {
+    "source.patch": "8f5df7bc0b941c2a06d2a9b78912d52530737a231679e9ba8a411036f79d0322",
+    "embedded-etcd.patch": "51dd82376f41150416ab5798a705e2f352e3d61abc59f1a9288ce20c7a4d6657",
+    "test-compatibility.patch": "fd198babb98e364a65f6cfa7b131f8961ded4baee1274cc2b0cb8eb2f3074052"
+  },
+  "patched_files": {
+    "go.mod": "c872017fbce51707f1ca38cf08203b06a3c47d637ef66c94910024d2f4262bdc",
+    "go.sum": "698c5e145321343cf3b72ff8fc4b60706398612b75c8eacf6b36be0c13712652",
+    "pkg/go.mod": "cf728ec42f824581ecb1df6a313f095005b47245ebaceea05221fed8f4796c1e",
+    "internal/indexnode/etcd_mock.go": "c6e9c63a24b2ae370b38cf9fae0a7eb831f454513d1f1153bd10c16945266c3f"
+  }
+}
