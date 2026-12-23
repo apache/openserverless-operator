@@ -133,6 +133,11 @@ etcd overlay and root/child module graph are part of the compilation. OS updates
 come from the signed snapshot and reviewed package locks, not the source patch
 alone. No CVE exclusion or risk acceptance is configured by the recipe.
 
+See [qualification-r2.md](qualification-r2.md) and
+[qualification-r2.json](qualification-r2.json) for the exact portable build's
+scans and native component upgrade/rollback checks. Full Engine r2 coverage and
+maintainer acceptance remain separate gates.
+
 ## Historical qualification (LAB r1)
 
 See [qualification.md](qualification.md) and [qualification.json](qualification.json).
