@@ -71,7 +71,7 @@ jobs:
       - name: AddIngress
         run: |
           task kind:ingress
-          # Kind ingress uses hostPort 80/443. Release its unused NodePorts so
+          # Kind ingress uses hostPort 80/8443. Release its unused NodePorts so
           # dynamic allocation cannot occupy fixed test ports such as 30984.
           kubectl -n ingress-nginx patch service ingress-nginx-controller --type=strategic \
             -p '{"spec":{"type":"ClusterIP","allocateLoadBalancerNodePorts":null,"ports":[{"port":80,"nodePort":null},{"port":443,"nodePort":null}]}}'
